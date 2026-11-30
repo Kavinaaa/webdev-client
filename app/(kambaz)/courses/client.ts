@@ -36,7 +36,7 @@ export const deleteModule = async (moduleId: string) => {
   const { data } = await axios.delete(`${MODULES_API}/${moduleId}`);
   return data;
 };
-export const updateModule = async (module: { _id: string }) => {
+export const updateModule = async (module: { _id: string } & Record<string, unknown>) => {
   const { data } = await axios.put(`${MODULES_API}/${module._id}`, module);
   return data;
 };

@@ -77,7 +77,7 @@ export default function CourseCard({
                 className="mt-2 block rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
                 onClick={(event) => {
                   event.preventDefault();
-                  unclient.enrollIntoCourse(currentUser._id, course._id).then(() => enroll(currentUser._id, course._id));
+                  client.unenrollFromCourse(currentUser._id, course._id).then(() => unenroll(currentUser._id, course._id));
                 }}
               >
                 Unenroll
