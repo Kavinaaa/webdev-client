@@ -52,6 +52,9 @@ const LINKS = [
     label: "Kavina's First Lab",
     match: () => false,
   },
+  { href: "https://github.com/Kavinaaa/webdev-client", id: "wd-github", label: "Client GitHub", match: () => false },
+  { href: "https://github.com/Kavinaaa/webdev-server", id: "wd-github-server", label: "Server GitHub", match: () => false },
+  { href: "https://webdev-server-9rka.onrender.com", id: "wd-render-server", label: "Render Server", match: () => false },
 ] as const;
 const activeStyle = {
   backgroundColor: "#2563eb",
