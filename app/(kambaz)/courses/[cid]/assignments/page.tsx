@@ -1,16 +1,22 @@
 "use client";
+import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
 import { useAssignmentsStore } from "../../../store/assignmentsStore";
+import * as client from "../../client";
 export default function Assignments() {
   const { cid } = useParams();
   const courseId = String(cid);
   const router = useRouter();
-  const allAssignments = useAssignmentsStore((state) => state.assignments);
-  const assignments = allAssignments.filter(
-    (assignment) => assignment.course === courseId,
-  );
+  const assignments = useAssignmentsStore((state) => state.assignments);
+  const setAssignments = useAssignmentsStore((state) => state.setAssignments);
+  useEffect(() => {
+    const load = async () => {
+      setAssignments(await client.findAssignmentsForCourse(courseId));
+    };
+    load();
+  }, [courseId, setAssignments]);
   return (
     <div id="wd-assignments">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -45,10 +51,7 @@ export default function Assignments() {
         className="mb-3 flex items-center justify-between rounded bg-neutral-200 p-3 text-lg"
       >
         <span>ASSIGNMENTS 40% of Total</span>
-        <button
-          type="button"
-          className="rounded border bg-white px-2 py-0.5 text-sm"
-        >
+        <button type="button" className="rounded border bg-white px-2 py-0.5 text-sm">
           <FaPlus />
         </button>
       </h3>

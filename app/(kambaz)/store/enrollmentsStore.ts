@@ -1,6 +1,5 @@
 "use client";
 import { create } from "zustand";
-import enrollmentsJson from "../database/enrollments.json";
 export type Enrollment = {
   _id: string;
   user: string;
@@ -8,11 +7,13 @@ export type Enrollment = {
 };
 type EnrollmentsStore = {
   enrollments: Enrollment[];
+  setEnrollments: (enrollments: Enrollment[]) => void;
   enroll: (userId: string, courseId: string) => void;
   unenroll: (userId: string, courseId: string) => void;
 };
 export const useEnrollmentsStore = create<EnrollmentsStore>((set) => ({
-  enrollments: enrollmentsJson as Enrollment[],
+  enrollments: [],
+  setEnrollments: (enrollments) => set({ enrollments }),
   enroll: (userId, courseId) =>
     set((state) => ({
       enrollments: [

@@ -2,6 +2,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { FaFileAlt, FaTrash } from "react-icons/fa";
 import { useAssignmentsStore } from "../../../store/assignmentsStore";
+import * as client from "../../client";
 export default function AssignmentItem({
   cid,
   aid,
@@ -59,7 +60,7 @@ export default function AssignmentItem({
               <button
                 type="button"
                 onClick={() => {
-                  deleteAssignment(aid);
+                  client.deleteAssignment(aid).then(() => deleteAssignment(aid));
                   setShow(false);
                 }}
                 className="rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"

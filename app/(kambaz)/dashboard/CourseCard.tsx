@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useCoursesStore, type Course } from "../store/coursesStore";
 import { useEnrollmentsStore } from "../store/enrollmentsStore";
 import { useAccountContext } from "../account/AccountContext";
+import * as client from "../courses/client";
 export default function CourseCard({
   course,
   onEdit,
@@ -63,7 +64,7 @@ export default function CourseCard({
             className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
             onClick={(event) => {
               event.preventDefault();
-              deleteCourse(course._id);
+              client.deleteCourse(course._id).then(() => deleteCourse(course._id));
             }}
           >
             Delete
@@ -76,7 +77,7 @@ export default function CourseCard({
                 className="mt-2 block rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
                 onClick={(event) => {
                   event.preventDefault();
-                  unenroll(currentUser._id, course._id);
+                  unclient.enrollIntoCourse(currentUser._id, course._id).then(() => enroll(currentUser._id, course._id));
                 }}
               >
                 Unenroll
@@ -88,7 +89,7 @@ export default function CourseCard({
                 className="mt-2 block rounded bg-green-600 px-3 py-1.5 text-sm font-medium text-white"
                 onClick={(event) => {
                   event.preventDefault();
-                  enroll(currentUser._id, course._id);
+                  client.enrollIntoCourse(currentUser._id, course._id).then(() => enroll(currentUser._id, course._id));
                 }}
               >
                 Enroll

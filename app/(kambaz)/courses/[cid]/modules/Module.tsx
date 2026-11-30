@@ -2,6 +2,7 @@ import {
   useModulesStore,
   type CourseModule,
 } from "../../../store/modulesStore";
+import * as client from "../../client";
 import ModuleControlButtons from "./ModuleControlButtons";
 import Lesson from "./Lesson";
 export default function Module({ module }: { module: CourseModule }) {
@@ -19,7 +20,7 @@ export default function Module({ module }: { module: CourseModule }) {
               }
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
-                  updateModule({ ...module, editing: false });
+                  client.updateModule({ ...module, editing: false }).then(updateModule);
                 }
               }}
             />

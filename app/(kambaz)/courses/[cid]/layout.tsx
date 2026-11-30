@@ -25,13 +25,13 @@ export default function CoursesLayout({
         (e) => e.user === currentUser._id && e.course === courseId,
       )
     : false;
-   const blocked = currentUser !== null && !enrolled;
-   useEffect(() => {
-     if (blocked) {
-       router.push("/dashboard");
-     }
-   }, [blocked, router]);
-   if (blocked) return null;
+  const blocked = currentUser !== null && !enrolled;
+  useEffect(() => {
+    if (blocked) {
+      router.push("/dashboard");
+    }
+  }, [blocked, router]);
+  if (blocked) return null;
 
   return (
     <div id="wd-courses">

@@ -1,10 +1,7 @@
 "use client";
-
 import { create } from "zustand";
 import coursesJson from "../database/courses.json";
-
 export type Course = (typeof coursesJson)[number];
-
 const emptyCourse: Course = {
   _id: "0",
   name: "New Course",
@@ -17,23 +14,18 @@ const emptyCourse: Course = {
   description: "New Description",
   image: "/images/reactjs.jpg",
 };
-
 type CoursesStore = {
   courses: Course[];
+  setCourses: (courses: Course[]) => void;
   addCourse: (course: Course) => void;
   deleteCourse: (courseId: string) => void;
   updateCourse: (course: Course) => void;
 };
-
 export const useCoursesStore = create<CoursesStore>((set) => ({
-  courses: coursesJson,
+  courses: [],
+  setCourses: (courses) => set({ courses }),
   addCourse: (course) =>
-    set((state) => ({
-      courses: [
-        ...state.courses,
-        { ...emptyCourse, ...course, _id: crypto.randomUUID() },
-      ],
-    })),
+    set((state) => ({ courses: [...state.courses, course] })),
   deleteCourse: (courseId) =>
     set((state) => ({
       courses: state.courses.filter((course) => course._id !== courseId),
@@ -43,5 +35,4 @@ export const useCoursesStore = create<CoursesStore>((set) => ({
       courses: state.courses.map((c) => (c._id === course._id ? course : c)),
     })),
 }));
-
 export { emptyCourse };
