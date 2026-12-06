@@ -39,6 +39,12 @@ const LINKS = [
     label: "Lab 5",
     match: (p: string) => p.includes("/lab5"),
   },
+  {
+    href: "/labs/lab6",
+    id: "wd-lab6-link",
+    label: "Lab 6",
+    match: (p: string) => p.includes("/lab6"),
+  },
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
   {
     href: "https://kambaz.dev/book/ch3",
@@ -52,9 +58,24 @@ const LINKS = [
     label: "Kavina's First Lab",
     match: () => false,
   },
-  { href: "https://github.com/Kavinaaa/webdev-client", id: "wd-github", label: "Client GitHub", match: () => false },
-  { href: "https://github.com/Kavinaaa/webdev-server", id: "wd-github-server", label: "Server GitHub", match: () => false },
-  { href: "https://webdev-server-9rka.onrender.com", id: "wd-render-server", label: "Render Server", match: () => false },
+  {
+    href: "https://github.com/Kavinaaa/webdev-client",
+    id: "wd-github",
+    label: "Client GitHub",
+    match: () => false,
+  },
+  {
+    href: "https://github.com/Kavinaaa/webdev-server",
+    id: "wd-github-server",
+    label: "Server GitHub",
+    match: () => false,
+  },
+  {
+    href: "https://webdev-server-ch6-re6t.onrender.com",
+    id: "wd-render-server",
+    label: "Render Server",
+    match: () => false,
+  },
 ] as const;
 const activeStyle = {
   backgroundColor: "#2563eb",
