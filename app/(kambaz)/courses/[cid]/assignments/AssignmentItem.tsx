@@ -2,6 +2,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { FaFileAlt, FaTrash } from "react-icons/fa";
 import { useAssignmentsStore } from "../../../store/assignmentsStore";
+import { useAccountContext } from "../../../account/AccountContext";
 import * as client from "../../client";
 export default function AssignmentItem({
   cid,
@@ -18,24 +19,35 @@ export default function AssignmentItem({
   const deleteAssignment = useAssignmentsStore(
     (state) => state.deleteAssignment,
   );
+  const { currentUser } = useAccountContext();
+  const isFaculty =
+    currentUser?.role === "FACULTY" || currentUser?.role === "ADMIN";
   return (
     <li className="wd-assignment-list-item mb-3 flex gap-3 border border-neutral-300 border-l-[3px] border-l-green-600 bg-white p-3">
       <FaFileAlt className="mt-1 shrink-0 text-xl text-green-700" />
       <div className="flex-1">
-        <Link
-          href={`/courses/${cid}/assignments/${aid}`}
-          className="wd-assignment-link font-semibold text-neutral-900 no-underline"
-        >
-          {title}
-        </Link>
+        {isFaculty ? (
+          <Link
+            href={`/courses/${cid}/assignments/${aid}`}
+            className="wd-assignment-link font-semibold text-neutral-900 no-underline"
+          >
+            {title}
+          </Link>
+        ) : (
+          <span className="wd-assignment-link font-semibold text-neutral-900">
+            {title}
+          </span>
+        )}
         <div className="mt-1 text-sm text-neutral-600">{details}</div>
       </div>
-      <FaTrash
-        className="mt-1 shrink-0 cursor-pointer text-red-600"
-        onClick={() => setShow(true)}
-        title="Delete assignment"
-        id={`wd-delete-assignment-${aid}`}
-      />
+      {isFaculty && (
+        <FaTrash
+          className="mt-1 shrink-0 cursor-pointer text-red-600"
+          onClick={() => setShow(true)}
+          title="Delete assignment"
+          id={`wd-delete-assignment-${aid}`}
+        />
+      )}
       {show && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
@@ -60,7 +72,9 @@ export default function AssignmentItem({
               <button
                 type="button"
                 onClick={() => {
-                  client.deleteAssignment(aid).then(() => deleteAssignment(aid));
+                  client
+                    .deleteAssignment(aid)
+                    .then(() => deleteAssignment(aid));
                   setShow(false);
                 }}
                 className="rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"

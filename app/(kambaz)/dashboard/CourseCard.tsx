@@ -16,6 +16,7 @@ export default function CourseCard({
   const enroll = useEnrollmentsStore((state) => state.enroll);
   const unenroll = useEnrollmentsStore((state) => state.unenroll);
   const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === "FACULTY" || currentUser?.role === "ADMIN";
   const enrolled = currentUser
     ? enrollments.some(
         (e) => e.user === currentUser._id && e.course === course._id,
@@ -47,28 +48,32 @@ export default function CourseCard({
           >
             Go
           </button>
-          <button
-            type="button"
-            id="wd-edit-course-click"
-            className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-            onClick={(event) => {
-              event.preventDefault();
-              onEdit();
-            }}
-          >
-            Edit
-          </button>
-          <button
-            type="button"
-            id="wd-delete-course-click"
-            className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-            onClick={(event) => {
-              event.preventDefault();
-              client.deleteCourse(course._id).then(() => deleteCourse(course._id));
-            }}
-          >
-            Delete
-          </button>
+          {isFaculty && (
+            <>
+              <button
+                type="button"
+                id="wd-edit-course-click"
+                className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onEdit();
+                }}
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                id="wd-delete-course-click"
+                className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+                onClick={(event) => {
+                  event.preventDefault();
+                  client.deleteCourse(course._id).then(() => deleteCourse(course._id));
+                }}
+              >
+                Delete
+              </button>
+            </>
+          )}
           {currentUser &&
             (enrolled ? (
               <button

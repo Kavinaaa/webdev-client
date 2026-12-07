@@ -7,6 +7,7 @@ import Breadcrumb from "./Breadcrumb";
 import { useCoursesStore } from "../../store/coursesStore";
 import { useEnrollmentsStore } from "../../store/enrollmentsStore";
 import { useAccountContext } from "../../account/AccountContext";
+import * as coursesClient from "../client";
 export default function CoursesLayout({
   children,
 }: Readonly<{
@@ -19,18 +20,31 @@ export default function CoursesLayout({
   const [showCourseNav, setShowCourseNav] = useState(true);
   const { currentUser } = useAccountContext();
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
+  const setEnrollments = useEnrollmentsStore((state) => state.setEnrollments);
+  const [loaded, setLoaded] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    if (!currentUser) return;
+    coursesClient
+      .findMyEnrollments()
+      .then(setEnrollments)
+      .catch(() => setEnrollments([]))
+      .finally(() => setLoaded(true));
+  }, [currentUser, setEnrollments]);
+
   const enrolled = currentUser
     ? enrollments.some(
         (e) => e.user === currentUser._id && e.course === courseId,
       )
     : false;
-  const blocked = currentUser !== null && !enrolled;
+  const blocked = loaded && currentUser !== null && !enrolled;
   useEffect(() => {
     if (blocked) {
       router.push("/dashboard");
     }
   }, [blocked, router]);
+  if (currentUser && !loaded) return null;
   if (blocked) return null;
 
   return (
