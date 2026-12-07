@@ -2,7 +2,7 @@
 Kavina Mansukhani, CS 5610 
 
 - Client: https://webdev-client-git-project-kavinaaas-projects.vercel.app
-- Server: https://RENDER-URL-HERE
+- Server: https://webdev-server-project-jzpy.onrender.com
 - Repos: webdev-client and webdev-server
 
 ## Overview
