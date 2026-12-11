@@ -5,12 +5,14 @@ import { useAccountContext } from "../../../../../account/AccountContext";
 import * as client from "../../client";
 import { quizPoints, type Attempt, type Quiz } from "../../client";
 import { isCorrect, scoreQuiz, type Answers } from "../../grading";
+import { startOf, endOf } from "../../utils";
 
 export default function TakeQuiz() {
   const { cid, qid } = useParams<{ cid: string; qid: string }>();
   const router = useRouter();
   const { currentUser } = useAccountContext();
-  const isFaculty = currentUser?.role === "FACULTY" || currentUser?.role === "ADMIN";
+  const isFaculty =
+    currentUser?.role === "FACULTY" || currentUser?.role === "ADMIN";
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [answers, setAnswers] = useState<Answers>({});
   const [submitted, setSubmitted] = useState(false);
@@ -44,7 +46,8 @@ export default function TakeQuiz() {
 
   const allowed = quiz.multipleAttempts ? quiz.howManyAttempts : 1;
   const attemptsLeft = allowed - info.count;
-  const needsCode = !isFaculty && !submitted && quiz.accessCode !== "" && !unlocked;
+  const needsCode =
+    !isFaculty && !submitted && quiz.accessCode !== "" && !unlocked;
   const editUrl = `/courses/${cid}/quizzes/${qid}/edit?tab=questions`;
 
   const setAnswer = (questionId: string, value: string | boolean) =>
@@ -73,13 +76,34 @@ export default function TakeQuiz() {
     setError("");
   };
 
-  const score = isFaculty ? scoreQuiz(quiz, answers) : (info.latest?.score ?? 0);
+  const score = isFaculty
+    ? scoreQuiz(quiz, answers)
+    : (info.latest?.score ?? 0);
+
+  const now = new Date();
+  const notYet = !!quiz.availableDate && now < startOf(quiz.availableDate);
+  const closed = !!quiz.untilDate && now > endOf(quiz.untilDate);
+  if (!isFaculty && !submitted && (notYet || closed)) {
+    return (
+      <div className="p-4">
+        <h2 className="mb-2 text-2xl font-semibold">{quiz.title}</h2>
+        <p className="text-neutral-700">
+          {closed
+            ? "This quiz is closed."
+            : `This quiz is not available until ${quiz.availableDate}.`}
+        </p>
+      </div>
+    );
+  }
 
   if (needsCode) {
     return (
       <div id="wd-quiz-access-code" className="max-w-md p-4">
         <h2 className="mb-2 text-2xl font-semibold">{quiz.title}</h2>
-        <label htmlFor="wd-access-code-input" className="mb-1 block font-semibold">
+        <label
+          htmlFor="wd-access-code-input"
+          className="mb-1 block font-semibold"
+        >
           This quiz requires an access code
         </label>
         <input
@@ -127,7 +151,10 @@ export default function TakeQuiz() {
           {new Date(info.latest.submittedAt).toLocaleString()}
         </div>
       )}
-      <div className="mb-4" dangerouslySetInnerHTML={{ __html: quiz.description }} />
+      <div
+        className="mb-4"
+        dangerouslySetInnerHTML={{ __html: quiz.description }}
+      />
 
       {quiz.questions.length === 0 && (
         <p className="text-neutral-600">This quiz has no questions yet.</p>
@@ -149,7 +176,10 @@ export default function TakeQuiz() {
                 </b>
                 <span className="text-sm">{q.points} pts</span>
               </div>
-              <div className="mb-2" dangerouslySetInnerHTML={{ __html: q.question }} />
+              <div
+                className="mb-2"
+                dangerouslySetInnerHTML={{ __html: q.question }}
+              />
 
               {q.type === "MULTIPLE_CHOICE" &&
                 q.choices.map((c) => (
